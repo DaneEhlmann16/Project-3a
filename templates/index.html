@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Project 3a</title>
+</head>
+<body>
+
+<h1>Project 3a</h1>
+
+{% for message in get_flashed_messages() %}
+<p>{{ message }}</p>
+{% endfor %}
+
+<form method="POST">
+
+    <p>
+        <label>Stock Symbol:</label>
+        <select name="symbol">
+            {% for sym in symbols %}
+                <option value="{{ sym }}" {% if sym == selected_symbol %}selected{% endif %}>
+                    {{ sym }}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <p>
+        <label>Chart Type:</label>
+        <select name="chart_type">
+            <option value="1" {% if chart_type == "1" %}selected{% endif %}>Bar</option>
+            <option value="2" {% if chart_type == "2" %}selected{% endif %}>Line</option>
+        </select>
+    </p>
+
+    <p>
+        <label>Time Series:</label>
+        <select name="series_type">
+            <option value="1" {% if series_type == "1" %}selected{% endif %}>Intraday</option>
+            <option value="2" {% if series_type == "2" %}selected{% endif %}>Daily</option>
+            <option value="3" {% if series_type == "3" %}selected{% endif %}>Weekly</option>
+            <option value="4" {% if series_type == "4" %}selected{% endif %}>Monthly</option>
+        </select>
+    </p>
+
+    <p>
+        <label>Start Date:</label>
+        <input type="date" name="start_date" value="{{ start_date }}">
+    </p>
+
+    <p>
+        <label>End Date:</label>
+        <input type="date" name="end_date" value="{{ end_date }}">
+    </p>
+
+    <p>
+        <button type="submit">Submit</button>
+    </p>
+
+</form>
+
+{% if chart_image %}
+<p>{{ selected_symbol }} {{ label }}</p>
+<img src="{{ chart_image }}">
+{% endif %}
+
+</body>
+</html>
